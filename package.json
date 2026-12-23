@@ -1,0 +1,9 @@
+{
+  "name": "maaz-ahmad-portfolio",
+  "private": true,
+  "scripts": {
+    "dev": "node server.mjs",
+    "start": "node server.mjs",
+    "build": "node server.mjs --build"
+  }
+}
