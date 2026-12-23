@@ -89,11 +89,11 @@ const projects = {
     date: 'September 2026',
     demo: 'https://trace-diff-hosted.net-maaz.workers.dev/',
     summary: 'Two checkout requests follow the same steps. One succeeds and one fails. How do you find the first meaningful change when every request ID is different?',
-    decision: 'Skipping the branches that match',
+    decision: 'From a failed request to a regression test',
     notes: [
-      'I built the engine around a tree of execution events. Before comparing trees, the rules can ignore timestamps, normalize IDs and account for operations that finish in a different order.',
-      'A Merkle hash summarizes each branch. When two hashes match, the comparison skips that whole branch. When they differ, it walks down to the changed nodes and reports each one once.',
-      'The trade-off is in the rules. Timing can be the bug in a slow request, so the CLI lets you choose which differences to ignore.'
+      ['One report per changed operation', 'A payment can get a new request ID, a new timestamp and a different status code in the same run. I group changes by operation and keep the most serious one visible. The 500 still stands out even when the other fields count as noise.', 'Diff tests', 'test/diff.test.ts'],
+      ['100 changes found out of 100', 'I use Merkle hashes to skip matching branches. In one synthetic benchmark with a 100,000-node baseline, TraceDiff found all 100 injected changes and skipped 91.25% of the baseline nodes during comparison. Building the trees took 4.12 seconds, compared with 284 ms for the comparison itself.'],
+      ['A way to reproduce the failure', 'For a changed HTTP request, the generator can produce a curl command and a Vitest test that checks the original status code. A database call gets a mock query instead.', 'Reproduction tests', 'test/reproGenerator.test.ts']
     ],
     tools: 'TypeScript / Bun / AWS Lambda / Step Functions / S3 / DynamoDB',
     setup() {
@@ -111,11 +111,11 @@ const projects = {
     date: 'May 2026',
     demo: 'https://volid.vercel.app/',
     summary: 'Open a project, change a file and run the development server without installing Node.js. Volid puts the editor, terminal and preview in one browser tab.',
-    decision: 'Giving edits two destinations',
+    decision: 'What happens after a keystroke?',
     notes: [
-      'The editor and the running project need to agree about what is in a file. I connected Monaco to a WebContainer so a keystroke can update the project’s local file system immediately.',
-      'A second path saves files to Convex after a pause in typing. That keeps the preview responsive without sending a database write for every character. The trade-off is a short window before the remote copy catches up.',
-      'The coding agent runs separately in Inngest. It can search, read and edit files across multiple steps while the editor stays usable.'
+      ['The running project sees the edit first', 'When Monaco reports an edit, I resolve the file’s path in the project tree and write its contents to the WebContainer. That lets the Node.js dev server pick up the change while the browser is still waiting to save it remotely.'],
+      ['A pause triggers the cloud write', 'Each keystroke restarts a 1.2-second timer. When it expires, Volid sends one update to Convex. This cuts down on writes during a burst of typing, with a short window when the local file is ahead of the cloud copy.', 'Editor code', 'src/features/editor/components/editor-view.tsx'],
+      ['The agent picks up where you left off', 'An Inngest job stores the prompt, then loads a project summary and up to 20 recent messages. That gives the agent context for a follow-up request without replaying the entire conversation.', 'Agent workflow', 'src/inngest/functions/runAgent.ts']
     ],
     tools: 'Next.js / TypeScript / WebContainers / Monaco / Convex / Inngest',
     setup() {
@@ -135,7 +135,7 @@ const projects = {
         if (saved.textContent === field.value) return snapshot();
         state.textContent = 'Waiting…';
         state.classList.add('pending');
-        timer = setTimeout(snapshot, 1500);
+        timer = setTimeout(snapshot, 1200);
       });
       $('#example button').addEventListener('click', () => {
         clearTimeout(timer);
@@ -151,11 +151,11 @@ const projects = {
     date: 'August 2025',
     demo: 'https://only-draw.vercel.app/',
     summary: 'Two people should be able to sketch the same diagram from different parts of a canvas. When one moves a shape, the line attached to it needs to follow.',
-    decision: 'Separating the drawing from the view',
+    decision: 'What should move together?',
     notes: [
-      'I used viewport transforms to translate between screen positions and canvas coordinates. This lets each person pan and zoom independently while working on the same shapes.',
-      'Connectors snap to anchor points on each shape. The example above recalculates the line as you drag, so you can see the difference between attaching it to a shape and leaving it at a fixed position.',
-      'Yjs merges concurrent changes, WebSockets carry them between browsers, and IndexedDB keeps a local copy. Cursor positions travel as temporary presence data.'
+      ['An arrow remembers its shape', 'OnlyDraw looks for the nearest of five anchors on a shape, one on each side and one in the center. Moving or resizing the shape updates the endpoint. Deleting the shape leaves the arrow at its last position and removes the connection.', 'Snapping tests', 'test/arrow_snapping.test.ts'],
+      ['The dot on an “i” belongs to the word', 'I group nearby strokes before aligning handwriting to a guide. Dots and crossbars travel with their word, and the tails of letters like “g” and “y” can dip below the line without pulling the rest of the word up.', 'Handwriting tests', 'src/lib/ink/guideAlign.test.ts'],
+      ['A cursor is temporary', 'I use Yjs to merge shared edits over WebSockets. Cursor positions travel separately through the awareness channel, so another person can see where you’re pointing without recording every movement in the drawing.', 'Collaboration code', 'src/hooks/useCanvasCollaboration.ts']
     ],
     tools: 'Next.js / TypeScript / Yjs / WebSockets / Rough.js / ELK.js',
     setup: setupDiagram
@@ -263,10 +263,22 @@ function showProject(id) {
   $('#live').href = project.demo;
   $('#source').href = 'https://github.com/marsyg/' + project.name;
   $('#decision').textContent = project.decision;
-  $('#notes').replaceChildren(...project.notes.map(text => {
+  $('#notes').replaceChildren(...project.notes.map(([heading, text, label, path]) => {
+    const section = document.createElement('section');
+    const title = document.createElement('h4');
+    title.textContent = heading;
     const note = document.createElement('p');
     note.textContent = text;
-    return note;
+    section.append(title, note);
+    if (path) {
+      const link = document.createElement('a');
+      link.href = $('#source').href + '/blob/main/' + path;
+      link.target = '_blank';
+      link.rel = 'noopener';
+      link.textContent = label + ' ↗';
+      section.append(link);
+    }
+    return section;
   }));
   $('#tools').textContent = project.tools;
   $('#example').replaceChildren($('#' + id + '-example').content.cloneNode(true));

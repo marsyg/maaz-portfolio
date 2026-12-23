@@ -179,7 +179,11 @@ dialog[open] { animation: enter .32s var(--ease) }
 .links { gap: 12px; margin: 22px 0 30px }
 .links .button { min-height: 44px; font-size: 14px; gap: 10px; padding-inline: 17px }
 .detail-body h3 { font-size: 23px; margin: 30px 0 0; letter-spacing: -.035em }
-.detail-body #notes p { margin-top: 12px; font-size: 16px }
+#notes section { margin-top: 22px }
+#notes h4 { margin: 0; font-size: 17px; font-weight: 600; letter-spacing: -.025em }
+.detail-body #notes p { margin-top: 6px; font-size: 16px }
+#notes a { display: inline-block; font: 500 13px/1.6 var(--mono); padding-block: 6px; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--orange) }
+#notes a:hover { color: #a43400 }
 #tools { margin: 24px 0 30px; text-wrap: pretty }
 .next { display: flex; padding-block: 22px; border-top: 1px solid var(--line); align-items: center; justify-content: space-between; font-weight: 540; letter-spacing: -.02em }
 .next::after { content: '→'; font-size: 22px }
