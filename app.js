@@ -96,15 +96,7 @@ const projects = {
       ['A way to reproduce the failure', 'For a changed HTTP request, the generator can produce a curl command and a Vitest test that checks the original status code. A database call gets a mock query instead.', 'Reproduction tests', 'test/reproGenerator.test.ts']
     ],
     tools: 'TypeScript / Bun / AWS Lambda / Step Functions / S3 / DynamoDB',
-    setup() {
-      $('#filter-noise').addEventListener('change', e => {
-        const filtered = e.target.checked;
-        for (const row of $$('.noise')) row.hidden = filtered;
-        $('#example output').textContent = filtered
-          ? 'One meaningful change. The payment returned a server error.'
-          : 'Three fields changed. Filter noise to isolate the failed payment.';
-      });
-    }
+    setup: labs
   },
   volid: {
     name: 'Volid',
@@ -118,33 +110,7 @@ const projects = {
       ['The agent picks up where you left off', 'An Inngest job stores the prompt, then loads a project summary and up to 20 recent messages. That gives the agent context for a follow-up request without replaying the entire conversation.', 'Agent workflow', 'src/inngest/functions/runAgent.ts']
     ],
     tools: 'Next.js / TypeScript / WebContainers / Monaco / Convex / Inngest',
-    setup() {
-      const field = $('.editor input');
-      const preview = $('.demo-preview');
-      const saved = $('#saved');
-      const state = $('#save-state');
-      let timer;
-      const snapshot = () => {
-        saved.textContent = field.value;
-        state.textContent = 'In sync';
-        state.classList.remove('pending');
-      };
-      field.addEventListener('input', () => {
-        preview.textContent = field.value;
-        clearTimeout(timer);
-        if (saved.textContent === field.value) return snapshot();
-        state.textContent = 'Waiting…';
-        state.classList.add('pending');
-        timer = setTimeout(snapshot, 1200);
-      });
-      $('#example button').addEventListener('click', () => {
-        clearTimeout(timer);
-        preview.textContent = field.value = field.defaultValue;
-        snapshot();
-        field.select();
-      });
-      return () => clearTimeout(timer);
-    }
+    setup: labs
   },
   onlydraw: {
     name: 'OnlyDraw',
@@ -158,95 +124,9 @@ const projects = {
       ['A cursor is temporary', 'I use Yjs to merge shared edits over WebSockets. Cursor positions travel separately through the awareness channel, so another person can see where you’re pointing without recording every movement in the drawing.', 'Collaboration code', 'src/hooks/useCanvasCollaboration.ts']
     ],
     tools: 'Next.js / TypeScript / Yjs / WebSockets / Rough.js / ELK.js',
-    setup: setupDiagram
+    setup: labs
   }
 };
-
-// Keep positions relative to the drawing area as the window changes size.
-function setupDiagram() {
-  const area = $('.diagram');
-  const nodes = $$('.node', area);
-  const path = $('path', area);
-  const origins = [[.23, .32], [.77, .68]];
-  let positions;
-  let selected = -1;
-  function select(index) {
-    selected = index;
-    nodes.forEach((node, i) => node.setAttribute('aria-pressed', String(i === index)));
-  }
-  const bound = (v, min, max) => Math.min(max, Math.max(min, v));
-
-  function paint() {
-    const w = area.clientWidth, h = area.clientHeight;
-    if (!w || !h) return;
-    const half = nodes[0].offsetWidth / 2;
-    const [[x1, y1], [x2, y2]] = positions.map(([rx, ry], i) => {
-      const x = bound(rx * w, half + 5, w - half - 5);
-      const y = bound(ry * h, 27, h - 27);
-      nodes[i].style.left = x + 'px';
-      nodes[i].style.top = y + 'px';
-      return [x, y];
-    });
-    const mid = (x1 + x2) / 2;
-    path.setAttribute('d', ['M', x1, y1, 'C', mid, y1, mid, y2, x2, y2].join(' '));
-  }
-  function reset() {
-    select(-1);
-    positions = origins.map(p => p.slice());
-    paint();
-  }
-  function move(i, dx, dy) {
-    const node = nodes[i];
-    const padding = node.offsetWidth / 2 + 5;
-    const x = bound(node.offsetLeft + dx, padding, area.clientWidth - padding);
-    const y = bound(node.offsetTop + dy, 27, area.clientHeight - 27);
-    const other = nodes[1 - i];
-    if (Math.abs(x - other.offsetLeft) < node.offsetWidth + 2 &&
-        Math.abs(y - other.offsetTop) < node.offsetHeight + 2) return;
-    positions[i] = [x / area.clientWidth, y / area.clientHeight];
-    paint();
-  }
-  area.addEventListener('click', e => {
-    if (selected < 0 || e.target.closest('.node')) return;
-    const box = area.getBoundingClientRect();
-    const node = nodes[selected];
-    move(selected, e.clientX - box.left - node.offsetLeft, e.clientY - box.top - node.offsetTop);
-    select(-1);
-  });
-  const keys = {ArrowLeft: [-10, 0], ArrowRight: [10, 0], ArrowUp: [0, -10], ArrowDown: [0, 10]};
-  nodes.forEach((node, i) => {
-    let offset;
-    let dragged = false;
-    node.addEventListener('click', e => {
-      if (!dragged || e.detail === 0) select(selected === i ? -1 : i);
-    });
-    node.addEventListener('pointerdown', e => {
-      if (e.button !== 0 || !e.isPrimary) return;
-      dragged = false;
-      node.setPointerCapture(e.pointerId);
-      offset = [e.clientX - node.offsetLeft, e.clientY - node.offsetTop];
-    });
-    node.addEventListener('pointermove', e => {
-      if (!node.hasPointerCapture(e.pointerId)) return;
-      const dx = e.clientX - offset[0] - node.offsetLeft;
-      const dy = e.clientY - offset[1] - node.offsetTop;
-      if (!dragged && Math.hypot(dx, dy) < 4) return;
-      dragged = true;
-      select(-1);
-      move(i, dx, dy);
-    });
-    node.addEventListener('keydown', e => {
-      if (!Object.hasOwn(keys, e.key)) return;
-      e.preventDefault();
-      move(i, ...keys[e.key]);
-    });
-  });
-  $('.example-head button').addEventListener('click', reset);
-  reset();
-  const observer = new ResizeObserver(paint);
-  observer.observe(area);
-  return () => observer.disconnect();
-}
 
 const detail = $('#detail');
 const terminal = $('#terminal');
@@ -281,11 +161,11 @@ function showProject(id) {
     return section;
   }));
   $('#tools').textContent = project.tools;
-  $('#example').replaceChildren($('#' + id + '-example').content.cloneNode(true));
+  detail.dataset.id = id;
   $('#next').href = '#' + next;
   $('#next').textContent = 'Next project — ' + projects[next].name;
   if (!detail.open) detail.showModal();
-  tearDown = project.setup();
+  tearDown = project.setup(id);
   detail.scrollTop = 0;
   $('.dismiss', detail).focus({preventScroll: true});
 }
@@ -396,6 +276,7 @@ function run(raw) {
     case 'about':
     case 'whoami':
       terminal.close();
+      if ($("#desktop").open) $("#desktop").close();
       document.getElementById(value === 'whoami' ? 'about' : value).scrollIntoView();
       break;
     case 'contact':
@@ -436,7 +317,7 @@ function openTerminal() {
   terminal.showModal();
   input.focus();
 }
-$('.computer').addEventListener('click', openTerminal);
+$('#shell').addEventListener('click', openTerminal);
 document.addEventListener('keydown', e => {
   if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k' && !detail.open) {
     e.preventDefault();

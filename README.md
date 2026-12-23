@@ -1,12 +1,12 @@
-# Maaz Ahmad · Portfolio
+# Maaz Ahmad · Portfolio V2
 
-Open `index.html` directly or run `npm run dev` with Node 22 and visit [the local preview](http://127.0.0.1:4173/). The site has no runtime packages, remote fonts or analytics. No install step is required.
+From the V2 worktree, run `npm run dev` with Node 22 and visit [the local preview](http://127.0.0.1:4174/). The site has no runtime packages, remote fonts or analytics. No install step is required.
 
 Run `npm run build` to copy the site into `dist/`. Publish only that folder on a static host. The site uses relative URLs and works under a subdirectory.
 
 ## Why the computer is there
 
-Maaz builds software that people use to make and debug other software. The computer on the first screen lets a visitor use the portfolio itself as a developer tool. Click the computer or press **Ctrl+K** or **Cmd+K**, then type `work`. The prompt accepts a fixed set of local navigation commands. It never executes shell input.
+Click the computer to enter a desktop with five launchers. The power button changes the lighting. Sound is off until enabled. Press **Ctrl+K** or **Cmd+K** for the terminal, then type `work`. The prompt accepts a fixed set of local navigation commands. It never executes shell input.
 
 Visitors who prefer to scan can go straight to the résumé, change the grid to a list, or open a project. The browser remembers the layout on that device when local storage is available.
 
@@ -16,11 +16,11 @@ Visitors who prefer to scan can go straight to the résumé, change the grid to 
 | `#volid` | Type in the editor, then pause | Preview immediately and batch writes after a pause |
 | `#onlydraw` | Move the shapes by tapping, dragging or using arrow keys | Keep a connector attached as its endpoints move |
 
-These examples run locally with sample data. The Volid example holds a copy in memory while the dialog is open. Each project links to its actual demo and repository.
+The demos use sample data. TraceDiff compares canonical strings on a seven-node tree. Volid previews HTML and CSS in a sandbox and saves drafts in local storage until reset. OnlyDraw shares board snapshots between local tabs that opt in. It does not merge simultaneous edits. Each project links to its full application and repository.
 
 ## Updating the portfolio
 
-- Edit the introduction, work cards, profile and contact links in `index.html`. The example markup is in the three templates at the end of that file.
+- Edit the introduction, work cards, profile and contact links in `index.html`. The playgrounds are in `assets/labs.js` and the desktop is in `assets/desktop.js`.
 - Edit the project stories, links and interactive behavior in `app.js`. Keep the project keys and hashes in sync with the work cards.
 - Replace `assets/Maaz-Ahmad-Resume.pdf` when the résumé changes. The current public-facing version omits the original street address and phone number.
 - The artwork is generated for this site. If the computer illustration changes, realign the overlay in `.screen` in `styles.css`. The local typefaces are Inter, IBM Plex Mono and Caveat. Their licenses are in `assets/fonts/`.

@@ -9,10 +9,24 @@
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
+  <meta property="og:title" content="Maaz Ahmad · Software Engineer">
+  <meta property="og:description" content="Explore a trace debugger, a browser IDE and a collaborative canvas on my virtual desktop.">
+  <meta property="og:image" content="https://marsyg.github.io/maaz-portfolio/assets/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/v2.css">
+  <link rel="stylesheet" href="assets/labs.css">
+  <script src="assets/labs.js" defer></script>
+  <script src="assets/desktop.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body id="top">
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <clipPath id="machine-edge" clipPathUnits="objectBoundingBox" transform="scale(.000651042 .0009765625)">
+        <path d="M286 597 336 78Q338 36 370 30L480 10Q500 5 546 6L1079 19Q1121 20 1258 33Q1354 41 1352 109L1359 563Q1361 619 1322 637L1306 663 1126 752Q1069 795 1006 788L347 728 345 710Q275 698 281 646Z"/>
+        <path d="M32 888Q32 881 44 873L197 729Q201 726 212 728L520 753Q545 708 698 753L714 767 978 794Q994 795 989 832L896 999Q891 1017 861 1015L53 937Q32 933 32 917Z"/>
+        <path d="M1015 967Q1015 948 1033 927L1133 833Q1144 813 1194 823L1244 835Q1278 858 1278 919L1231 980Q1226 998 1185 995L1056 983Q1021 979 1015 967Z"/>
+        <path d="M1278 664C1411 676 1499 739 1360 758S1223 774 1202 829H1210C1227 782 1225 785 1360 766S1415 684 1278 672Z"/>
+    </clipPath>
     <symbol id="up-right" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
     <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7"/></symbol>
     <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
@@ -33,6 +47,10 @@
       <a href="#experience">Experience</a>
       <a href="#about">About</a>
     </nav>
+    <div class="switches">
+      <button id="audio" title="Mechanical sound" aria-label="Mechanical sound" aria-pressed="false"><svg viewBox="0 0 24 24" class="icon"><path d="M3 9h4l5-5v16l-5-5H3Z"/><path class="off" d="m16 9 6 6m-6 0 6-6"/><path class="on" d="M16 8q4 4 0 8m3-11q7 7 0 14"/></svg></button>
+      <button id="theme" aria-pressed="false" aria-label="Night mode" title="Night mode"><svg class="icon" viewBox="0 0 24 24"><path class="off" d="M21 13a9 9 0 0 1-10-10A9.1 9.1 0 1 0 21 13Z"/><g class="on"><circle cx="12" cy="12" r="4"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></g></svg></button>
+    </div>
     <a class="button solid get-in-touch" href="#contact">Get in touch <svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></a>
     <button class="menu-button" aria-expanded="false" aria-label="Toggle navigation" aria-controls="navigation"><span></span><span></span></button>
   </header>
@@ -40,8 +58,8 @@
     <section class="intro wrap" aria-labelledby="name">
       <div class="intro-copy">
         <p class="eyebrow">Software Engineer</p>
-        <h1 id="name">Maaz Ahmad<span>.</span></h1>
-        <p class="lead">I build developer tools and real-time apps, from a browser-based IDE to a shared infinite canvas.</p>
+        <h1 id="name">Maaz <svg class="sunburst" aria-hidden="true" viewBox="-50 -50 100 100"><rect width="10" height="49" x="-5" y="-49" transform="rotate(0)"/><rect width="10" height="49" x="-5" y="-49" transform="rotate(30)"/><rect width="10" height="49" x="-5" y="-49" transform="rotate(60)"/><rect width="10" height="49" x="-5" y="-49" transform="rotate(90)"/><rect width="10" height="49" x="-5" y="-49" transform="rotate(120)"/><rect width="10" height="49" x="-5" y="-49" transform="rotate(150)"/><rect width="10" height="49" x="-5" y="-49" transform="rotate(180)"/><rect width="10" height="49" x="-5" y="-49" transform="rotate(210)"/><rect width="10" height="49" x="-5" y="-49" transform="rotate(240)"/><rect width="10" height="49" x="-5" y="-49" transform="rotate(270)"/><rect width="10" height="49" x="-5" y="-49" transform="rotate(300)"/><rect width="10" height="49" x="-5" y="-49" transform="rotate(330)"/></svg><br>Ahmad<span>.</span></h1>
+        <p class="lead">I build tools for people who write code, debug systems and sketch ideas together.</p>
         <div class="actions">
           <a class="button solid" href="#work">View work <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
           <a class="button outline" href="assets/Maaz-Ahmad-Resume.pdf" target="_blank" rel="noopener">Résumé <svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></a>
@@ -51,10 +69,11 @@
         </div>
       </div>
       <div class="studio">
-        <button type="button" class="computer" aria-label="Click me to open the portfolio terminal" aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k">
-          <img src="assets/workstation.webp" width="1536" height="1024" alt="Retro cream computer with a translucent orange case and a smiling pixel face" fetchpriority="high">
+        <div class="case">
+        <button type="button" class="computer" aria-label="Try me — Open desktop" aria-haspopup="dialog" aria-keyshortcuts="Control+Shift+Space">
+          <img src="assets/workstation.webp" width="1536" height="1024" alt="Retro cream computer with a translucent orange case and a pixel landscape" fetchpriority="high">
           <span class="screen" aria-hidden="true">
-            <svg class="phosphor" viewBox="0 0 120 82" preserveAspectRatio="xMidYMid meet">
+            <canvas id="mini" width="240" height="184"></canvas><svg class="phosphor" viewBox="0 0 120 82" preserveAspectRatio="xMidYMid meet">
               <g class="face">
                 <path class="eyes" d="M41 21h8v18h-8zm30 0h8v18h-8z"/>
                 <path d="M30 44h6v6h6v5h9v4h18v-4h9v-5h6v-6h6v8h-5v5h-6v5h-9v4H50v-4h-9v-5h-6v-5h-5z"/>
@@ -62,15 +81,19 @@
               <g class="prompt"><path d="M31 20h8v6h7v6h7v6h7v8h-7v6h-7v6h-7v6h-8v-9h6v-6h7v-6h5v-2h-5v-6h-7v-6h-6Z"/><path class="cursor" d="M62 56h29v8H62Z"/></g>
             </svg>
           </span>
-          <span class="scribble" aria-hidden="true"><span>click me</span>
+          <span class="scribble" aria-hidden="true"><span>try me</span>
             <svg viewBox="0 0 89 49"><path d="M4 6c1 9 6 22 19 27 10 5 21 0 21-8 0-10-15-7-13 2 3 14 32 14 53 2m-13-3c4 1 10 2 14 2l-7 11"/></svg>
           </span>
+          <span id="keypress"></span>
         </button>
+        <button id="power" title="Switch lighting" aria-label="Switch lighting" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24"><path d="M12 2v10M7 5a9 9 0 1 0 10 0"/></svg></button>
+        </div>
+        <div class="machine-controls"><button id="launch"><svg viewBox="0 0 24 24" class="icon"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4m-5 0h10"/></svg>Open desktop</button><button id="shell" aria-keyshortcuts="Control+k Meta+k"><span>&gt;_</span> Terminal <kbd>Ctrl K</kbd></button></div>
       </div>
     </section>
     <section id="work" class="wrap section">
       <div class="section-head">
-        <h2>Selected work <sup>(03)</sup></h2>
+        <h2>Selected work <sup>01—03</sup></h2>
         <div class="view-options" role="group" aria-label="Project layout">
           <button type="button" data-view="grid" aria-pressed="true" aria-label="Grid view" title="Grid view"><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="1" y="1" width="6.6" height="6.6" rx="1"/><rect x="10.4" y="1" width="6.6" height="6.6" rx="1"/><rect x="1" y="10.4" width="6.6" height="6.6" rx="1"/><rect x="10.4" y="10.4" width="6.6" height="6.6" rx="1"/></svg></button>
           <button type="button" data-view="list" aria-pressed="false" aria-label="List view" title="List view"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M1 2h16v2H1zm0 6h16v2H1zm0 6h16v2H1z"/></svg></button>
@@ -80,21 +103,21 @@
         <a class="project" href="#tracediff" aria-haspopup="dialog">
           <div class="cover"><img src="assets/tracediff.webp" alt="" width="1080" height="720"></div>
           <h3>TraceDiff</h3>
-          <p>Compare execution traces and turn a changed HTTP request into a regression test.</p>
+          <p>Compare two requests and find the call that broke checkout.</p>
           <span class="stack">TypeScript / Bun / AWS</span>
           <svg class="icon" aria-hidden="true"><use href="#up-right"/></svg>
         </a>
         <a class="project" href="#volid" aria-haspopup="dialog">
           <div class="cover"><img src="assets/volid.webp" alt="" width="1080" height="720"></div>
           <h3>Volid</h3>
-          <p>Run Node.js in a browser tab with a live preview and a coding agent that remembers the project.</p>
+          <p>Write, run and preview code without leaving the browser.</p>
           <span class="stack">Next.js / WebContainers / Convex</span>
           <svg class="icon" aria-hidden="true"><use href="#up-right"/></svg>
         </a>
         <a class="project" href="#onlydraw" aria-haspopup="dialog">
           <div class="cover"><img src="assets/onlydraw.webp" alt="" width="1080" height="720"></div>
           <h3>OnlyDraw</h3>
-          <p>Draw diagrams together on an infinite canvas that keeps arrows attached and handwriting aligned.</p>
+          <p>Sketch together on a canvas that keeps connections intact.</p>
           <span class="stack">TypeScript / Yjs / WebSockets</span>
           <svg class="icon" aria-hidden="true"><use href="#up-right"/></svg>
         </a>
@@ -110,10 +133,10 @@
       </article>
     </section>
     <section id="about" class="wrap section split">
-      <div><h2>About me</h2></div>
+      <div><h2>About me</h2><div class="ink-note"><svg viewBox="0 0 210 106" aria-hidden="true"><path d="M0 79H210M0 45H210M0 12H210" stroke="currentColor" opacity=".24" stroke-dasharray="3 5"/><text x="10" y="79" font-size="86" fill="currentColor" font-family="Caveat">build.</text><path stroke="#ff5716" fill="none" stroke-width="2" d="M99 30c-15-12-24 15-6 13s13-17 0-15"/></svg></div></div>
       <article>
-        <p class="about-lead">I’m Maaz, a software engineer based in Delhi. I like building the tools people use to build other things.</p>
-        <p>In an editor, that can mean keeping a preview in sync with a keystroke. On a canvas, it means two people can move shapes at the same time without losing each other’s work.</p>
+        <p class="about-lead">I’m Maaz, a software engineer in Delhi. The part I keep coming back to is what happens between a gesture and its result.</p>
+        <p>Take the dot on a handwritten “i”. If I straighten a line of writing by moving each stroke onto the baseline, the dot falls through the letter. In OnlyDraw I grouped strokes into words first. Now the dot travels with the rest of the word.</p>
         <p>I’ve built prototypes at more than 20 hackathons, with a top-five finish at Ctrl+Alt+Hack and a top-ten finish at CodeWizard.</p>
         <div class="education">
           <h3>B.Tech in Information Technology</h3>
@@ -159,43 +182,13 @@
       <a id="next" class="next"></a>
     </div>
   </dialog>
-  <template id="tracediff-example">
-    <div class="example-head">
-      <span>Sample traces</span>
-      <label><input type="checkbox" id="filter-noise"> Filter noise</label>
-    </div>
-    <table class="diff" aria-label="Two sample runs of a checkout request">
-      <thead><tr><th>Field</th><th>Run A</th><th>Run B</th></tr></thead>
-      <tbody>
-        <tr class="noise"><td>timestamp</td><td>10:02:11</td><td>10:02:29</td></tr>
-        <tr class="noise"><td>request.id</td><td>req_014</td><td>req_293</td></tr>
-        <tr><td>payment.status</td><td>200 OK</td><td>500 Error</td></tr>
-      </tbody>
-    </table>
-    <output class="hint">Three fields changed. Filter noise to isolate the failed payment.</output>
-  </template>
-  <template id="volid-example">
-    <div class="example-head"><span>Live preview example</span><button>Reset</button></div>
-    <div class="playground">
-      <label class="editor">&lt;h1&gt;<input type="text" value="Hello, world!" aria-label="Edit the heading" maxlength="42" spellcheck="false">&lt;/h1&gt;</label>
-      <output class="demo-preview">Hello, world!</output>
-    </div>
-    <div class="snapshot">
-      <span>Saved copy</span>
-      <output id="saved">Hello, world!</output>
-      <span id="save-state" role="status">In sync</span>
-    </div>
-    <span class="hint">Edit the heading. The preview updates as you type. This example copies the text after a 1.2-second pause and resets when you leave.</span>
-  </template>
-  <template id="onlydraw-example">
-    <div class="example-head"><span>Connector example</span><button>Reset</button></div>
-    <div class="diagram">
-      <svg aria-hidden="true"><path fill="none" stroke="#2455d2" stroke-width="2"/></svg>
-      <button class="node" aria-pressed="false" aria-describedby="diagram-hint">Client</button>
-      <button class="node" aria-pressed="false" aria-describedby="diagram-hint">Server</button>
-    </div>
-    <span class="hint" id="diagram-hint">Drag a shape, use the arrow keys, or tap a shape and then a blank spot. The line follows.</span>
-  </template>
+  <dialog id="desktop" aria-label="Maaz’s desktop">
+    <canvas id="wall" aria-hidden="true"></canvas>
+    <div class="os-head"><b>MA / Desktop</b><time></time><button id="leave">Exit desktop <svg class="icon"><use href="#close"/></svg></button></div>
+    <div class="os-title"><span>Maaz Ahmad</span><p>Choose a project to try it.</p></div>
+    <div class="apps"></div>
+    <button class="os-weather">Switch to night</button>
+  </dialog>
   <dialog id="terminal" aria-label="Portfolio terminal">
     <div class="dialog-bar">
       <span class="term-title">maaz@portfolio <span>~</span></span>
